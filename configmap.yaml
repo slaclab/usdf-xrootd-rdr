@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: startscript
+data:
+  start.sh: |
+    #!/bin/sh
+    opts=""
+    instance=""
+    while [ $# -gt 0 ]; do
+      case $1 in
+        -e)
+          exe=$2
+          shift 2
+          ;;
+        -p)
+          opts="$opts -p $2"
+          shift 2
+          ;;
+        -n)
+          instance="-$2"
+          shift 2
+          ;;
+        --)
+          shift
+          break
+          ;;
+      esac
+    done
+
+    # Outside and hostcert only know .slac.stanford.edu, not .sdf.slac.stanford.edu
+    echo 134.79.23.41 sdfdtn001.slac.stanford.edu >> /etc/hosts
+    echo 134.79.23.42 sdfdtn002.slac.stanford.edu >> /etc/hosts
+    echo 134.79.23.43 sdfdtn003.slac.stanford.edu >> /etc/hosts
+    echo 134.79.23.44 sdfdtn004.slac.stanford.edu >> /etc/hosts
+    echo 134.79.23.45 sdfdtn005.slac.stanford.edu >> /etc/hosts
+    echo 134.79.23.46 sdfdtn006.slac.stanford.edu >> /etc/hosts
+    echo 2620:114:d003:1a00::41 sdfdtn001.slac.stanford.edu >> /etc/hosts
+    echo 2620:114:d003:1a00::42 sdfdtn002.slac.stanford.edu >> /etc/hosts
+    echo 2620:114:d003:1a00::43 sdfdtn003.slac.stanford.edu >> /etc/hosts
+    echo 2620:114:d003:1a00::44 sdfdtn004.slac.stanford.edu >> /etc/hosts
+    echo 2620:114:d003:1a00::45 sdfdtn005.slac.stanford.edu >> /etc/hosts
+    echo 2620:114:d003:1a00::46 sdfdtn006.slac.stanford.edu >> /etc/hosts
+
+    if [ -d /secrets ]; then
+      mkdir -p /etc/grid-security/xrd
+      cp /secrets/hostcert.pem /etc/grid-security/xrd/xrdcert.pem
+      cp /secrets/hostkey.pem /etc/grid-security/xrd/xrdkey.pem
+      cp /secrets/macaroon-secret /etc/xrootd/macaroon-secret
+      chown -R xrootd.xrootd /etc/grid-security/xrd /etc/xrootd/macaroon-secret
+      chmod 600 /etc/grid-security/xrd/xrdkey.pem /etc/xrootd/macaroon-secret
+    fi
+    mkdir -p /var/log/xrootd /var/spool/xrootd /var/run/xrootd
+    chown xrootd.xrootd /var/log/xrootd /var/spool/xrootd /var/run/xrootd
+    ln -s /xrootdconfig/xrootd${instance}.cfg /etc/xrootd/xrootd.cfg
+    ln -s /xrootdconfig/auth_file /etc/xrootd/auth_file
+    ln -s /xrootdconfig/robots.txt /etc/xrootd/robots.txt
+
+    ls -l /xrootdconfig /etc/xrootd
+    su xrootd -s /bin/sh -c "$exe -c /etc/xrootd/xrootd.cfg $opts"

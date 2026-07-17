@@ -1,0 +1,19 @@
+secretGenerator:
+- name: hostcert
+  #literals:
+  #- MyUSER=admin
+  files:
+  - hostcert.pem=.secrets/hostcert.pem
+  - hostkey.pem=.secrets/hostkey.pem
+  - macaroon-secret=.secrets/macaroon-secret
+
+configMapGenerator:
+- name: xrootdconfig
+  files:
+  - xrootd-rubin.cfg=conf/xrootd-rubin.cfg
+  - xrootd-rubinbase.cfg=conf/xrootd-rubinbase.cfg
+  - auth_file=conf/auth_file
+  - robots.txt=conf/robots.txt
+
+generatorOptions:
+  disableNameSuffixHash: true

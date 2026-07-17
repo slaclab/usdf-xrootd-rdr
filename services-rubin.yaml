@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: xrootd-rubin
+spec:
+  type: ClusterIP
+  ports:
+  - port: 1094
+  selector:
+    app: xrdrdr-rubin
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cmsd-rubin
+spec:
+  type: ClusterIP
+  ports:
+  - port: 1294
+  selector:
+    app: xrdrdr-rubin

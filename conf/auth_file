@@ -1,0 +1,6 @@
+u * /lsst/tmp rl
+= lsstddmopr o: lsst g: /lsst r: ddmopr
+x lsstddmopr /lsst rwildn /rubinobs-calibrations rwildn /global/cfs/cdirs/lsst/shared/rubin/rucio rwildn
+= lsstdrpraw o: lsst g: /lsst/drp r: raw
+x lsstdrpraw /rubinobs-calibrations rwildn /global/cfs/cdirs/lsst/shared/rubin/rucio rwildn
+o lsst /lsst rl /rubinobs-calibrations rl /global/cfs/cdirs/lsst/shared/rubin/rucio rl

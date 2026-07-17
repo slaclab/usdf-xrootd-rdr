@@ -1,0 +1,109 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: xrdrdr-rubinbase
+spec:
+  selector:
+    matchLabels:
+      app: xrdrdr
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: xrdrdr-rubinbase
+        app: xrdrdr
+    spec:
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - xrdrdr
+            topologyKey: "kubernetes.io/hostname"
+      containers:
+      - image: yangw/xrdrpm.alma9:5.9.6
+        name: xrootd
+        imagePullPolicy: IfNotPresent
+        ports:
+        # port number needs to match that in the xrootd config file
+        - containerPort: 1098
+          name: port-1098
+        #command: ["sleep", "1000"]
+        command: ["/bin/sh", "/startscript/start.sh", "-e", "/usr/bin/xrootd", 
+                                                      "-n", "rubinbase",
+                                                      "-p", "1098" ]
+        volumeMounts:
+        #- mountPath: /var
+        #  name: var
+        - mountPath: /xrootdconfig
+          name: xrootdconfig
+        - mountPath: /startscript
+          name: startscript
+        - mountPath: /secrets
+          name: secrets
+        - mountPath: /etc/grid-security/certificates
+          name: sdf-group-rubin
+          subPath: services/ddm/etc/grid-security/certificates
+          readOnly: true
+          recursiveReadOnly: Enabled
+        - mountPath: /etc/grid-security/vomsdir
+          name: sdf-group-rubin
+          subPath: services/ddm/etc/grid-security/vomsdir
+          readOnly: true
+          recursiveReadOnly: Enabled
+        resources:
+          limits:
+            cpu: 1100m
+            memory: 4096Mi
+          requests:
+            cpu: 1000m
+            memory: 2048Mi
+      - image: yangw/xrdrpm.alma9:5.9.6
+        name: cmsd
+        imagePullPolicy: IfNotPresent
+        ports:
+        # port number needs to match that in the xrootd config file
+        - containerPort: 1298
+          name: port-1298
+        #command: ["sleep", "1000"]
+        command: ["/bin/sh", "/startscript/start.sh", "-e", "/usr/bin/cmsd",
+                                                      "-n", "rubinbase",
+                                                      "-p", "1298" ]
+        volumeMounts:
+        #- mountPath: /var
+        #  name: var
+        - mountPath: /xrootdconfig
+          name: xrootdconfig
+        - mountPath: /startscript
+          name: startscript
+        resources:
+          limits:
+            cpu: 1100m
+            memory: 4096Mi
+          requests:
+            cpu: 1000m
+            memory: 2048Mi
+      volumes:
+      - name: xrootdconfig
+        configMap:
+          name: xrootdconfig
+      - name: startscript
+        configMap:
+          name: startscript
+      - name: secrets
+        secret:
+          secretName: hostcert
+      - name: sdf-group-rubin
+        persistentVolumeClaim:
+          claimName: sdf-group-rubin
+      # On redirector, xrootd and cmsd communicate via tcp/ip socket instead of shared named socket
+      # (those named socket are in /var ???). Keep this example in case we want to save logs to /var
+      #- name: var
+      #  emptyDir:
+      #    medium: Memory
+      #    sizeLimit: 4Mi

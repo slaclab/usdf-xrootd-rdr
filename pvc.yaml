@@ -1,0 +1,12 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sdf-group-rubin
+spec:
+  storageClassName: sdf-group-rubin
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi

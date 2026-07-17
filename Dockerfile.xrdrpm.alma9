@@ -1,0 +1,40 @@
+FROM almalinux:9
+RUN  dnf install -y 'dnf-command(config-manager)'; \
+     dnf config-manager --set-enabled crb; \
+     dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm; \
+     dnf config-manager --enable epel-debuginfo; \
+     dnf install -y dnf-utils yum; \
+     dnf config-manager --enable epel-debuginfo; \
+     dnf install -y hostname procps-ng vi gdb strace lsof telnet iputils iputils python3 attr bind-utils; \
+     dnf install -y libmacaroons expect perl policycoreutils selinux-policy voms voms-debuginfo logrotate \
+                    gperftools-libs jemalloc jemalloc-devel libunwind graphviz gv valgrind scitokens-cpp \
+                    davix davix-devel python3-boto3; \
+     dnf update -y; \
+     dnf clean all
+
+# use build option such as --build-tag xrdtag="5.7.1-2.el9"
+#
+ARG xrdtag="5.9.6-1.el9"
+# do not include FUSE
+RUN dnf install --disablerepo="*" --enablerepo="epel" \
+       -y xrootd-$xrdtag \
+          xrootd-libs-$xrdtag  \
+          xrootd-server-$xrdtag  \
+          xrootd-server-libs-$xrdtag  \
+          xrootd-client-$xrdtag  \
+          xrootd-client-libs-$xrdtag  \
+          xrootd-selinux-$xrdtag  \
+          xrootd-voms-$xrdtag  \
+          xrootd-scitokens-$xrdtag  \
+          xrdcl-http-$xrdtag; \
+    dnf debuginfo-install \
+       -y xrootd-$xrdtag  \
+          xrootd-libs-$xrdtag  \
+          xrootd-server-$xrdtag  \
+          xrootd-server-libs-$xrdtag  \
+          xrootd-client-$xrdtag  \
+          xrootd-client-libs-$xrdtag  \
+          xrootd-voms-$xrdtag  \
+          xrootd-scitokens-$xrdtag  \
+          xrdcl-http-$xrdtag  \
+          davix

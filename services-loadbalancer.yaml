@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: xrootd-loadbalancer
+  annotations:
+    metallb.io/address-pool: sdf-dmz
+    metallb.io/loadBalancerIPs: 134.79.23.228
+spec:
+  selector:
+    app: xrdrdr
+  ports:
+    - name: rubin
+      port: 1094
+      targetPort: port-1094
+    - name: rubinbase
+      port: 1098
+      targetPort: port-1098
+  type: LoadBalancer
+  allocateLoadBalancerNodePorts: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cmsd-loadbalancer
+  annotations:
+    metallb.io/address-pool: sdf-services
+    metallb.io/loadBalancerIPs: 172.24.5.67
+spec:
+  selector:
+    app: xrdrdr
+  ports:
+    - name: rubin
+      port: 1294
+      targetPort: port-1294
+    - name: rubinbase
+      port: 1298
+      targetPort: port-1298
+  type: LoadBalancer
+  allocateLoadBalancerNodePorts: false
+  externalTrafficPolicy: Local

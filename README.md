@@ -37,6 +37,8 @@ kubectl --kubeconfig ... -n ... apply -f deployment.yaml
 
 All deployments have the same common lable "app:xrdrdr". This is used by the `affinity:` block in each
 deployment yaml to force all pods to run on the same host. Running the pods on the same k8s host is 
-needed for the cmsd loadbalancer becuase it is configured to serve two ports to pods, and has to use
-"externalTrafficPolicy: Local".
+needed for the cmsd loadbalancer because:
+
+-  All cmsd ports (of all cmsd instances) are served from the same IP address
+-  Has to use "externalTrafficPolicy: Local".
 

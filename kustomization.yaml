@@ -12,6 +12,8 @@ configMapGenerator:
   files:
   - xrootd-rubin.cfg=conf/xrootd-rubin.cfg
   - xrootd-rubinbase.cfg=conf/xrootd-rubinbase.cfg
+  - xrootd-rubinsummit.cfg=conf/xrootd-rubinsummit.cfg
+  - xrootd-rubindescnersc.cfg=conf/xrootd-rubindescnersc.cfg
   - auth_file=conf/auth_file
   - robots.txt=conf/robots.txt
 

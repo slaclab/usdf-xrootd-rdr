@@ -15,6 +15,12 @@ spec:
     - name: rubinbase
       port: 1098
       targetPort: port-1098
+    - name: rubinsummit
+      port: 1099
+      targetPort: port-1098
+    - name: rubindescnersc
+      port: 10941
+      targetPort: port-1098
   type: LoadBalancer
   allocateLoadBalancerNodePorts: false
 ---
@@ -34,6 +40,12 @@ spec:
       targetPort: port-1294
     - name: rubinbase
       port: 1298
+      targetPort: port-1298
+    - name: rubinsummit
+      port: 1299
+      targetPort: port-1298
+    - name: rubindescnersc
+      port: 12941
       targetPort: port-1298
   type: LoadBalancer
   allocateLoadBalancerNodePorts: false

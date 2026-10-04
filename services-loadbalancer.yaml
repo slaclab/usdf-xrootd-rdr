@@ -30,7 +30,7 @@ metadata:
   name: cmsd-loadbalancer
   annotations:
     metallb.io/address-pool: sdf-services
-    metallb.io/loadBalancerIPs: 172.24.5.67
+#    metallb.io/loadBalancerIPs: 172.24.5.67
 spec:
   selector:
     app: xrdrdr

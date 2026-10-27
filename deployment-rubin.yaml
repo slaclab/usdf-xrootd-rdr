@@ -25,10 +25,22 @@ spec:
                 values:
                 - xrdrdr
             topologyKey: "kubernetes.io/hostname"
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: NotIn
+                values:
+                - sdfk8sc034
       containers:
       - image: yangw/xrdrpm.alma9:5.9.7
         name: xrootd
         imagePullPolicy: IfNotPresent
+        securityContext:
+          capabilities:
+            add:
+              - SYS_PTRACE
         ports:
         # port number needs to match that in the xrootd config file
         - containerPort: 1094

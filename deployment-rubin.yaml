@@ -33,8 +33,17 @@ spec:
                 operator: NotIn
                 values:
                 - sdfk8sc034
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: In
+                values:
+                - sdfk8sc022
+      shareProcessNamespace: true
       containers:
-      - image: yangw/xrdrpm.alma9:5.9.7
+      - image: yangw/xrdrpm.alma9:5.9.9
         name: xrootd
         imagePullPolicy: IfNotPresent
         securityContext:
@@ -70,12 +79,12 @@ spec:
           recursiveReadOnly: Enabled
         resources:
           limits:
-            cpu: 4000m
+            cpu: 6000m
             memory: 8192Mi
           requests:
-            cpu: 1000m
-            memory: 2048Mi
-      - image: yangw/xrdrpm.alma9:5.9.7
+            cpu: 4000m
+            memory: 4096Mi
+      - image: yangw/xrdrpm.alma9:5.9.9
         name: cmsd
         imagePullPolicy: IfNotPresent
         ports:

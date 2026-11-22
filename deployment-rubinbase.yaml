@@ -26,7 +26,7 @@ spec:
                 - xrdrdr
             topologyKey: "kubernetes.io/hostname"
       containers:
-      - image: yangw/xrdrpm.alma9:5.9.7
+      - image: yangw/xrdrpm.alma9:5.9.9
         name: xrootd
         imagePullPolicy: IfNotPresent
         ports:
@@ -63,7 +63,7 @@ spec:
           requests:
             cpu: 1000m
             memory: 2048Mi
-      - image: yangw/xrdrpm.alma9:5.9.7
+      - image: yangw/xrdrpm.alma9:5.9.9
         name: cmsd
         imagePullPolicy: IfNotPresent
         ports:

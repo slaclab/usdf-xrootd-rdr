@@ -17,10 +17,10 @@ spec:
       targetPort: port-1098
     - name: rubinsummit
       port: 1099
-      targetPort: port-1098
+      targetPort: port-1099
     - name: rubindescnersc
       port: 10941
-      targetPort: port-1098
+      targetPort: port-10941
   type: LoadBalancer
   allocateLoadBalancerNodePorts: false
 ---
@@ -43,10 +43,10 @@ spec:
       targetPort: port-1298
     - name: rubinsummit
       port: 1299
-      targetPort: port-1298
+      targetPort: port-1299
     - name: rubindescnersc
       port: 12941
-      targetPort: port-1298
+      targetPort: port-12941
   type: LoadBalancer
   allocateLoadBalancerNodePorts: false
   externalTrafficPolicy: Local

@@ -42,6 +42,16 @@ data:
     echo 2620:114:d003:1a00::45 sdfdtn005.slac.stanford.edu >> /etc/hosts
     echo 2620:114:d003:1a00::46 sdfdtn006.slac.stanford.edu >> /etc/hosts
 
+    # Copy CA and VOMSDIR
+    umask 0022
+    if [ -d /nfs/etc/grid-security ]; then
+      for dir in /etc/grid-security/certificates /etc/grid-security/vomsdir; do
+        mkdir -p $dir
+        cp -r /nfs/$dir/* $dir
+      done
+      /bin/rm /etc/grid-security/certificates/*.r0
+    fi
+
     if [ -d /secrets ]; then
       mkdir -p /etc/grid-security/xrd
       cp /secrets/hostcert.pem /etc/grid-security/xrd/xrdcert.pem

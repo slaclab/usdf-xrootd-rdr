@@ -67,12 +67,12 @@ spec:
           name: startscript
         - mountPath: /secrets
           name: secrets
-        - mountPath: /etc/grid-security/certificates
+        - mountPath: /nfs/etc/grid-security/certificates
           name: sdf-group-rubin
           subPath: services/ddm/etc/grid-security/certificates
           readOnly: true
           recursiveReadOnly: Enabled
-        - mountPath: /etc/grid-security/vomsdir
+        - mountPath: /nfs/etc/grid-security/vomsdir
           name: sdf-group-rubin
           subPath: services/ddm/etc/grid-security/vomsdir
           readOnly: true
